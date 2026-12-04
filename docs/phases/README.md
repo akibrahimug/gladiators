@@ -8,8 +8,8 @@ These folders make the documentation navigable. Their presence does not establis
 | --- | --- | --- | --- | --- |
 | P00 | [Baseline and source reconciliation](00-baseline/README.md) | None | G00 | Complete; G00 passed on 2026-10-24 |
 | P01 | [Research and data access](01-research-and-data-access/README.md) | Accepted G00 | G01 | G01 passed on 2026-10-27; sample steps 0, 1 and 3 run |
-| P02 | [Event capture](02-event-capture/README.md) | Accepted G01 | G02 | In progress since 2026-10-28 |
-| P03 | [Market state and ledger](03-market-state-and-ledger/README.md) | Accepted G02 | G03 | Not started; preparation drafts only |
+| P02 | [Event capture](02-event-capture/README.md) | Accepted G01 | G02 | G02 passed on 2026-12-04 with recorded conditions; the F-4h archive comparison is open (DEC-093) |
+| P03 | [Market state and ledger](03-market-state-and-ledger/README.md) | Accepted G02 | G03 | Not started (G02 passed 2026-12-04); preparation drafts only |
 | P04 | [Features and context](04-features-and-context/README.md) | Accepted G03 | G04 | Not started |
 | P05 | [Core, Judges, and Managers](05-core-judges-and-managers/README.md) | Accepted G04 | G05 | Not started |
 | P06 | [Simulation and validation](06-simulation-and-validation/README.md) | Accepted G05 | G06 | Not started |

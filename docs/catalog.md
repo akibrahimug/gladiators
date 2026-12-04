@@ -537,6 +537,7 @@ Original source files are preserved unchanged. Archive code is historical materi
 | [docs/tasks/TASK-P02-015.md](<tasks/TASK-P02-015.md>) |
 | [docs/tasks/TASK-P02-016.md](<tasks/TASK-P02-016.md>) |
 | [docs/tasks/TASK-P02-017.md](<tasks/TASK-P02-017.md>) |
+| [docs/tasks/TASK-P02-018.md](<tasks/TASK-P02-018.md>) |
 | [docs/tasks/TASK-P03-005.md](<tasks/TASK-P03-005.md>) |
 | [docs/tasks/TASK-P03-006.md](<tasks/TASK-P03-006.md>) |
 | [docs/tasks/TASK-P03-007.md](<tasks/TASK-P03-007.md>) |

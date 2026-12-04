@@ -2,7 +2,7 @@
 
 Claude Code handoff: [P02 task packets and candidates](../../tasks/README.md#p02) · [delegation and PR workflow](../../working-with-claude.md). Dispatch Ready task cards rather than the whole phase checklist.
 
-**Status: PROPOSED; in progress since 2026-10-28.** G01 passed on 2026-10-27 (DEC-047). Tasks 1 to 4 are drafted in the [event contract](../../evidence/P02/event-contract.md) (TASK-P02-001). The inputs are the G01 conditions: the [`source_approval` records](../../evidence/P01/source-approvals.md) as amended (DEC-048 to DEC-051); the P02 dependencies F-4d, F-4f, F-4g, F-4h, F-4i and F-5c (DEC-045), plus F-4j, F-5e, CPI timing and historical FOMC and COT dates (sample results); and the three VAL gaps as test obligations (DEC-042).
+**Status: G02 passed on 2026-12-04 with recorded conditions (DEC-097, [gate record](../../evidence/P02/g02-gate-record.md)).** P02 ran from 2026-10-28. G01 passed on 2026-10-27 (DEC-047). Tasks 1 to 4 are drafted in the [event contract](../../evidence/P02/event-contract.md) (TASK-P02-001). The inputs are the G01 conditions: the [`source_approval` records](../../evidence/P01/source-approvals.md) as amended (DEC-048 to DEC-051); the P02 dependencies F-4d, F-4f, F-4g, F-4h, F-4i and F-5c (DEC-045), plus F-4j, F-5e, CPI timing and historical FOMC and COT dates (sample results); and the three VAL gaps as test obligations (DEC-042).
 
 **Dependencies:** accepted G01 and the source contracts from [P01](../01-research-and-data-access/README.md).
 
@@ -76,6 +76,8 @@ On 2026-12-04 the 30-day pull was analysed after its last day. All 30 days ran. 
 
 On 2026-12-04 [TASK-P02-017](../../tasks/TASK-P02-017.md) drafted the [G02 gate record](../../evidence/P02/g02-gate-record.md), with a readiness note and decision requests GR2-01 to GR2-13.
 
-**Exact next step:** the user answers GR2-01 to GR2-13 for the G02 review. The archive/REST bar comparison waits for Kraken's quarterly archive (expected about 2027-01-01).
+On 2026-12-04 the user, as G02 reviewer (DEC-085), answered GR2-01 to GR2-13 and passed G02 with recorded conditions (DEC-086 to DEC-097; [TASK-P02-018](../../tasks/TASK-P02-018.md)).
+
+**Exact next step:** P02's open condition is F-4h (DEC-093): when Kraken publishes the 2026Q4 archive (expected about 2027-01-01), a P02 card downloads it (DEC-057) and compares it with the 30-day pull, with the TH-4 revision counts. P03 work proceeds under its own cards.
 
 **Implementation boundary:** capture code exists in `src/gladiator_capture/`: held-file normalisation (DEC-058), the network transport and live capture (DEC-062), the 30-day pull (DEC-057, DEC-061; installed under DEC-068), the read-only analysis (DEC-072) and the derived validity records (DEC-075). The 2026Q4 archive download (DEC-057) is pending its publication. Trading is out of scope.

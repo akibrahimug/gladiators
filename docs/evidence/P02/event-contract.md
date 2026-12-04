@@ -2,7 +2,7 @@
 
 [Task](../../tasks/TASK-P02-001.md) · [P02 phase](../../phases/02-event-capture/README.md) · [Contracts checklist](../../architecture/contracts.md) · [Observability map](../P01/observability-map.md) · [`source_approval` records](../P01/source-approvals.md) · [Sample results](../P01/sample-results.md) · [Acceptance objectives](../P01/acceptance-objectives.md)
 
-**Status: proposed contract, 2026-10-28, for the G02 reviewer.**
+**Status: accepted with G02 on 2026-12-04 (DEC-086, DEC-097).** Drafted 2026-10-28 as a proposed contract for the G02 reviewer.
 - **Covers:** P02 tasks 1 to 4.
 - **Not an implementation:** it authorises no capture, storage or code. Live capture (the Kraken WebSocket) still needs its own authorisation.
 - **No thresholds:** P02 task 5 selects them in the capture validation plan, and they are approved before any measurement. Capture-and-recovery behaviour (R-1 to R-4: disconnects, reconnects, restarts) belongs to `capture-and-recovery.md`.
@@ -10,7 +10,7 @@
 
 **Decided by the user on 2026-10-28:** DEC-052 (time model), DEC-053 (revision timing), DEC-054 (replay order) and DEC-055 (context scope). They are quoted [below](#decisions-asked-2026-10-28).
 
-**Proposed:** everything else marked **Proposed** is the coordinator's resolution of a source conflict. [§0](#0-source-conflicts) lists each conflict. The reviewer accepts or changes each one.
+**Proposed, then confirmed:** everything else marked **Proposed** was the coordinator's resolution of a source conflict. [§0](#0-source-conflicts) lists each conflict. The G02 reviewer confirmed them as written on 2026-12-04 (DEC-086), together with the derived-record design in §1 and §4.4. The inline "Proposed" markers are kept as the record of what was proposed. Epoch breaks stay held for per-case review (DEC-087), and C11 is an accepted limitation (DEC-088).
 
 **Citation form.** Short quotes are from the preserved releases. "v10 10:9" means v10 `10-DATA.md` line 9. The reinstated sections are:
 - L-008 (v4 `08-TRANSPORTERS.md:30`);
@@ -27,23 +27,23 @@ These were identified by `gladiator-spec-reader` on 2026-10-28.
 
 | ID | Conflict | Sources | Resolution | Status |
 | --- | --- | --- | --- | --- |
-| C1 | The timestamp sets differ:<br>- `occurred/available/ingested` (L-008);<br>- `created/effective/available` (v10 08:9);<br>- four times including "processing-time" (L-023);<br>- `exchange_event/local_receive/ingest` (27:50);<br>- `published`/`first_available` (24:105–106) | v4 08:30; v10 08:9; v5 08:29; 27:50; 24:105–106 | Four times plus a basis (§3). `ingested_at` stands for "processing-time" | DEC-052; the alias is Proposed |
+| C1 | The timestamp sets differ:<br>- `occurred/available/ingested` (L-008);<br>- `created/effective/available` (v10 08:9);<br>- four times including "processing-time" (L-023);<br>- `exchange_event/local_receive/ingest` (27:50);<br>- `published`/`first_available` (24:105–106) | v4 08:30; v10 08:9; v5 08:29; 27:50; 24:105–106 | Four times plus a basis (§3). `ingested_at` stands for "processing-time" | DEC-052; the alias was Proposed, confirmed DEC-086 |
 | C2 | `NativeMarketEvent` has no `available_at`; it appears only on `FlowFeature` | 27:50 vs 27:54; T-1 | `available_at` on every record | DEC-052 |
-| C3 | The `_ns` integer fields conflict with "native precision … no padding" | 27:50; T-1 | Native unit plus a `source_time_unit` field (§3.1) | Proposed |
-| C4 | "never heuristic length alone" vs the sample's check by digit count | v5 10:41; sample results | A declared era table (§3.1) | Proposed |
+| C3 | The `_ns` integer fields conflict with "native precision … no padding" | 27:50; T-1 | Native unit plus a `source_time_unit` field (§3.1) | Proposed; confirmed DEC-086 |
+| C4 | "never heuristic length alone" vs the sample's check by digit count | v5 10:41; sample results | A declared era table (§3.1) | Proposed; confirmed DEC-086 |
 | C5 | The replay order key is not chosen | v4 08:30; v10 08:9; v5 08:28; 27:63 | `available_at`, then a fixed key (§6) | DEC-054 |
 | C6 | Which `available_at` a detected revision gets | T-2a; DEC-048; 27:89 | Our retrieval time | DEC-053 |
-| C7 | The raw layout has no rule for several versions of one file | v10 10:6, 10:13 | `supersedes_raw_id`; keyed by `raw_id` (§2) | Proposed |
-| C8 | Dead-letter, quarantine and reject are all used | v4 08:30; v10 08:12, 08:18; Q-1 | Quarantine is the single invalid disposition (§5) | Proposed |
-| C9 | The Q-2 classes are not mapped to R-1's `NO_EVENT`/`SOURCE_UNAVAILABLE` | Q-2; R-1; DEC-040; v10 09:29 | A `GapInterval` record that keeps all three classes (§4.5) | Proposed |
-| C10 | Identity terms differ (`instrument` vs `native_symbol`; `event_id` vs `observation_id`), and symbols are reused | 27:50; 24:98; F-5e | `instrument_id` epochs and `record_key` (§3.2) | Proposed |
-| C11 | The W-1 delisting rule needs a date that Kraken does not give | W-1; F-4j | The last bar is a lower bound on the delisting date, and there is no upper bound; after it the pair is `status_unknown` (corrected 2026-10-29, TASK-P02-008); the date stays open (§7) | Open |
-| C12 | F-4j, F-5e and CPI timing are missing from DEC-045's P02 list | DEC-045; sample results | Adopted as P02 inputs (§7) | Proposed |
-| C13 | `rights_id` (27) vs `rights_profile_id` (24); the map says "Unresolved until F-4" | 27:50; 24:111 | `rights_id` = the frozen `source_approval` ID | Proposed |
+| C7 | The raw layout has no rule for several versions of one file | v10 10:6, 10:13 | `supersedes_raw_id`; keyed by `raw_id` (§2) | Proposed; confirmed DEC-086 |
+| C8 | Dead-letter, quarantine and reject are all used | v4 08:30; v10 08:12, 08:18; Q-1 | Quarantine is the single invalid disposition (§5) | Proposed; confirmed DEC-086 |
+| C9 | The Q-2 classes are not mapped to R-1's `NO_EVENT`/`SOURCE_UNAVAILABLE` | Q-2; R-1; DEC-040; v10 09:29 | A `GapInterval` record that keeps all three classes (§4.5) | Proposed; confirmed DEC-086 |
+| C10 | Identity terms differ (`instrument` vs `native_symbol`; `event_id` vs `observation_id`), and symbols are reused | 27:50; 24:98; F-5e | `instrument_id` epochs and `record_key` (§3.2) | Proposed; confirmed DEC-086 |
+| C11 | The W-1 delisting rule needs a date that Kraken does not give | W-1; F-4j | The last bar is a lower bound on the delisting date, and there is no upper bound; after it the pair is `status_unknown` (corrected 2026-10-29, TASK-P02-008); the date stays open (§7) | Open; accepted limitation (DEC-088) |
+| C12 | F-4j, F-5e and CPI timing are missing from DEC-045's P02 list | DEC-045; sample results | Adopted as P02 inputs (§7) | Proposed; confirmed DEC-086 |
+| C13 | `rights_id` (27) vs `rights_profile_id` (24); the map says "Unresolved until F-4" | 27:50; 24:111 | `rights_id` = the frozen `source_approval` ID | Proposed; confirmed DEC-086 |
 | C14 | Where context capture belongs | contracts.md; P02 README | Envelope in P02, meaning in P04 | DEC-055 |
-| C15 | "Preserve integer/decimal precision" vs the float volumes in the Kraken archive | 27:50; F-4h | Store decimal strings as received; round only to compare (§4.1) | Proposed |
-| C16 | Bar end: Kraken gives start only, Binance `close_time` is the last tick, and REST returns an incomplete bar | v10 10:9, 10:18; F-4i | Derived `bar_end`; incomplete bars dropped (§3.1) | Proposed |
-| C17 | Envelope field names differ (`payload_hash` vs `raw_payload_hash`; `dataset_version`) | v4 08:30; v10 08:9; 27:50; 24:109 | Crosswalk (§3.3) | Proposed |
+| C15 | "Preserve integer/decimal precision" vs the float volumes in the Kraken archive | 27:50; F-4h | Store decimal strings as received; round only to compare (§4.1) | Proposed; confirmed DEC-086 |
+| C16 | Bar end: Kraken gives start only, Binance `close_time` is the last tick, and REST returns an incomplete bar | v10 10:9, 10:18; F-4i | Derived `bar_end`; incomplete bars dropped (§3.1) | Proposed; confirmed DEC-086 |
+| C17 | Envelope field names differ (`payload_hash` vs `raw_payload_hash`; `dataset_version`) | v4 08:30; v10 08:9; 27:50; 24:109 | Crosswalk (§3.3) | Proposed; confirmed DEC-086 |
 
 ## 1. Scope
 
@@ -52,9 +52,9 @@ These were identified by `gladiator-spec-reader` on 2026-10-28.
 | `BarEvent` | Binance Vision `klines` (SA-01); Kraken OHLCVT archive and REST `OHLC` (SA-02) | In the approved baseline | [§4.1](#41-barevent) |
 | `TradeEvent` | Binance Vision `trades` (SA-01) | In the approved baseline (H-OF3) | [§4.2](#42-tradeevent) |
 | `ObservationEnvelope` | FOMC, CPI, COT, GDELT, FRED/ALFRED and Coin Metrics (SA-04 to SA-09) | In the approved baseline; envelope only (DEC-055) | [§4.3](#43-observationenvelope-context) |
-| `GapInterval`, `InstrumentEpoch` | Derived from all of the above | Proposed | [§4.5](#45-derived-records) |
+| `GapInterval`, `InstrumentEpoch` | Derived from all of the above | Proposed; confirmed DEC-086 (epoch breaks held, DEC-087) | [§4.5](#45-derived-records) |
 | `NativeMarketEvent` (`book`, `trade`), `VenueStatus` | Kraken WebSocket v2 and REST `SystemStatus` (SA-03) | Live capture authorised (DEC-057, DEC-062, DEC-064); captured since 2026-10-28 | [§4.4](#44-live-types-conditional) |
-| `MaintenanceWindow`; book-validity `GapInterval` | Derived from live `status` and `book` frames (DEC-075) | Proposed (TASK-P02-014) | [§4.4](#44-live-types-conditional) |
+| `MaintenanceWindow`; book-validity `GapInterval` | Derived from live `status` and `book` frames (DEC-075) | Proposed (TASK-P02-014); confirmed DEC-086 | [§4.4](#44-live-types-conditional) |
 | `OnChainEvent` | None (F-3; DEC-043) | Out of scope | — |
 
 ## 2. Raw preservation and versioning
@@ -341,9 +341,9 @@ Live capture is authorised: DEC-057 (W-J), DEC-062 (the capture code) and DEC-06
 | F-4j (delisting dates) | **Open.** The last bar gives only a lower bound (corrected 2026-10-29). Proposed: a forward `AssetPairs` snapshot with each retrieval, to date future delistings (capture validation plan) |
 | F-5c (Binance delisted symbols) | Included |
 | F-5e (symbol reuse) | §3.2 (Proposed) |
-| CPI release timing, current and historical | **Open** (DEC-050, DEC-051) |
-| Historical FOMC meeting and minutes dates | **Open:** P02 dependency (sample results, step 3) |
-| Historical COT release dates | **Open:** P02 dependency (sample results, step 3). Holiday delays matter (§3.1) |
+| CPI release timing, current and historical | **Open** (DEC-050, DEC-051); carried to P04 as a recorded limitation (DEC-089) |
+| Historical FOMC meeting and minutes dates | **Open:** P02 dependency (sample results, step 3); carried to P04 as a recorded limitation (DEC-089) |
+| Historical COT release dates | **Open:** P02 dependency (sample results, step 3). Holiday delays matter (§3.1). Carried to P04 as a recorded limitation (DEC-089) |
 | Q-2 as amended | S-04; `GapInterval` |
 | DEC-048 (keep every version) | §2 rules 1 and 5; S-09 |
 
@@ -351,7 +351,7 @@ C12: F-4j, F-5e and CPI timing came out of TASK-P01-013 and P01-014, after DEC-0
 
 ## 8. For the G02 reviewer
 
-**Proposed resolutions to confirm:** C1's alias, C3, C4, C7, C8, C9, C10 (the *G* and *K* placeholders), C12, C13, C15, C16 and C17, plus the coordinator rules in §2 (rules 3 to 5), §3.1 (COT schedule matching) and §3.2 (the alias table). The FOMC minutes and COT rules in §3.1 apply W-7's first-publication rule rather than changing it. **None changes an approved P01 value.**
+**Confirmed by the G02 reviewer on 2026-12-04 (DEC-086).** Proposed resolutions put to the reviewer: C1's alias, C3, C4, C7, C8, C9, C10 (the *G* and *K* placeholders), C12, C13, C15, C16 and C17, plus the coordinator rules in §2 (rules 3 to 5), §3.1 (COT schedule matching) and §3.2 (the alias table). The FOMC minutes and COT rules in §3.1 apply W-7's first-publication rule rather than changing it. **None changes an approved P01 value.**
 
 **A consequence to note (not a proposal).**
 - T-2a's default, the archive publication time, makes Kraken archive history unusable at its own dates, because the Q3 and full archives were both generated on 2026-10-01.
