@@ -72,6 +72,8 @@ On 2026-11-06 run 3's day-1 check was clean ([TASK-P02-011](../../tasks/TASK-P02
 
 On 2026-11-12 run 3 ended after 168 h without a sleep or restart. Its analysis gives R-4 99.960 % for both pairs, a pass; R-3 p95 4.86 s, Q-5 passes, R-5 151 MB per pair per day, store integrity clean ([TASK-P02-012](../../tasks/TASK-P02-012.md); [live analysis](../../evidence/P02/live-analysis.md#run-3-dec-073-final-2026-11-13)).
 
-**Exact next step:** [TASK-P02-015](../../tasks/TASK-P02-015.md) analyses the 30-day pull after its last day, 2026-11-27. The three runs and the pull then go to the user for the G02 review.
+On 2026-12-04 the 30-day pull was analysed after its last day. All 30 days ran. 81 of 90 calls were stored, each on its first attempt, with no API error. On 2026-11-23, -25 and -26 all three calls were skipped because name lookup failed. No daily bar is lost, but 3 days' revision checks are ([TASK-P02-015](../../tasks/TASK-P02-015.md); [live analysis](../../evidence/P02/live-analysis.md#30-day-rest-pull-dec-068-final-2026-12-04)).
+
+**Exact next step:** after TASK-P02-015's review, the three runs and the pull go to the user for the G02 review. The archive/REST bar comparison waits for Kraken's quarterly archive (expected about 2027-01-01).
 
 **Implementation boundary:** capture code for held files exists (`src/gladiator_capture/`, DEC-058). Network transports, live capture and the DEC-057 retrievals are later tasks. Trading is out of scope.
