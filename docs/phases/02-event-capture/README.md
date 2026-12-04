@@ -74,8 +74,8 @@ On 2026-11-12 run 3 ended after 168 h without a sleep or restart. Its analysis g
 
 On 2026-12-04 the 30-day pull was analysed after its last day. All 30 days ran. 81 of 90 calls were stored, each on its first attempt, with no API error. On 2026-11-23, -25 and -26 all three calls were skipped because name lookup failed. No daily bar is lost, but 3 days' revision checks are ([TASK-P02-015](../../tasks/TASK-P02-015.md); [live analysis](../../evidence/P02/live-analysis.md#30-day-rest-pull-dec-068-final-2026-12-04)).
 
-On 2026-12-04 [TASK-P02-017](../../tasks/TASK-P02-017.md) drafted the [G02 gate record](../../evidence/P02/g02-gate-record.md), with a readiness note and decision requests GR2-01 to GR2-12.
+On 2026-12-04 [TASK-P02-017](../../tasks/TASK-P02-017.md) drafted the [G02 gate record](../../evidence/P02/g02-gate-record.md), with a readiness note and decision requests GR2-01 to GR2-13.
 
-**Exact next step:** the user answers GR2-01 to GR2-12 for the G02 review. The archive/REST bar comparison waits for Kraken's quarterly archive (expected about 2027-01-01).
+**Exact next step:** the user answers GR2-01 to GR2-13 for the G02 review. The archive/REST bar comparison waits for Kraken's quarterly archive (expected about 2027-01-01).
 
-**Implementation boundary:** capture code exists in `src/gladiator_capture/`: held-file normalisation (DEC-058), the network transport and live capture (DEC-062), the 30-day pull (DEC-068), the read-only analysis (DEC-072) and the derived validity records (DEC-075). The 2026Q4 archive download (DEC-057) is pending its publication. Trading is out of scope.
+**Implementation boundary:** capture code exists in `src/gladiator_capture/`: held-file normalisation (DEC-058), the network transport and live capture (DEC-062), the 30-day pull (DEC-057, DEC-061; installed under DEC-068), the read-only analysis (DEC-072) and the derived validity records (DEC-075). The 2026Q4 archive download (DEC-057) is pending its publication. Trading is out of scope.
