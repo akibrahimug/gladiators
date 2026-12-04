@@ -86,7 +86,7 @@ G01 passed on 2026-10-27 (DEC-047). Candidates become packets once they are expa
 | [TASK-P02-014](TASK-P02-014.md) | Book validity, venue status and maintenance as P02 records derived from raw frames (DEC-075) | Implementation/validation; TASK-P02-003; DEC-071, DEC-074, DEC-075. **Verified**; Merged [#44](https://github.com/akibrahimug/gladiators/pull/44) |
 | [TASK-P02-015](TASK-P02-015.md) | Analyse the 30-day pull after its last day and record the report hash (moved from TASK-P02-012); record the merges of #38 and #43 to #48 | Validation; TASK-P02-012; DEC-068, DEC-071, DEC-072 (assignment). **Verified** (30 days, 81 of 90 calls stored, 3 days skipped, no bar lost); bookkeeping Merged [#46](https://github.com/akibrahimug/gladiators/pull/46); report in Draft [#49](https://github.com/akibrahimug/gladiators/pull/49) |
 | [TASK-P02-016](TASK-P02-016.md) | DEC-083 replay key for live market and derived records (`live_validity.replay_key`) | Implementation/validation; TASK-P02-014, TASK-P03-010; DEC-083. **Verified**; Merged [#48](https://github.com/akibrahimug/gladiators/pull/48) |
-| [TASK-P02-017](TASK-P02-017.md) | G02 gate record draft and decision requests GR2-01 to GR2-08 | Documentation; TASK-P02-001 to -016. **In progress**; Draft [#50](https://github.com/akibrahimug/gladiators/pull/50) |
+| [TASK-P02-017](TASK-P02-017.md) | G02 gate record draft and decision requests GR2-01 to GR2-12 | Documentation; TASK-P02-001 to -016. **In progress**; Draft [#50](https://github.com/akibrahimug/gladiators/pull/50) |
 
 ## P03
 
