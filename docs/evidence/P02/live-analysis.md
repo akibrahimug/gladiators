@@ -136,7 +136,23 @@ Command: `python3.12 -I -B analyse.py live --run ~/gladiator-data/live-7d-run3 -
 
 **Effect of DEC-074 on run 3.** Inside the four excluded windows, the capture's events show 14 disconnects and about 33 s of invalid book per pair (longest 10.0 s; coordinator's count from `events.jsonl`, not the tool's interval logic). That is a lower invalid rate than the rest of the run, so excluding the windows lowers R-4 slightly: counting them in, the estimate is 99.961 % instead of 99.960 %. R-4 passes by a wide margin either way.
 
+### 30-day REST pull (DEC-068), final, 2026-12-04
+
+Command: `python3.12 -I -B analyse.py rest --run ~/gladiator-data/rest-daily --out ~/gladiator-data/analysis/rest-daily-30d.json` at 09:58 UTC, on `039cbcc` ([TASK-P02-015](../../tasks/TASK-P02-015.md)). The files the tool loads (`analyse.py`, `gladiator_capture/__init__.py`, `live_analysis.py`, `rawstore.py`) are identical to TASK-P02-003's tested code `cf03f00`. Since then only `live_records.py` (one docstring line) and the new `live_validity.py` have changed, and the tool loads neither. Report SHA-256 `af8318814b01daec99e07eb792fb9d3f9c19fd559247d061195afec9234ce225`. The same command on Python 3.9.6 (`/usr/bin/python3`) gives the same report apart from `analysed_at_utc`. The pull's directory (87 files; path, size and mtime) was the same before and after both runs.
+
+| Check | Result |
+| --- | --- |
+| Days | 30 distinct days, 2026-10-29 to 2026-11-27, no duplicate; started 2026-10-29. After the window, the job writes one `stopped` line a day ("30-day window ended"), 7 so far (2026-11-28 to 2026-12-04); it stores nothing |
+| Calls | 81 of 90 stored, every stored call on its first attempt; no `gap`, no API error. `all_calls_stored` is false because of the three skipped days |
+| Skipped days | **2026-11-23, 2026-11-25, 2026-11-26**: all three calls skipped as `robots_unreachable`. The store journal gives `URLError: <urlopen error [Errno 8] nodename nor servname provided, or not known>` for `https://api.kraken.com/robots.txt` each time, at 01:52, 01:54 and 01:59 UTC: name lookup failed. The power log, read on 2026-11-26 (excerpt not saved), showed that day's run happened in a maintenance wake; for 23 and 25 Nov the log no longer goes back that far. The user chose "Record and analyse" on 2026-11-26 (TASK-P02-015) |
+| Bars | No daily bar is lost. The 2026-11-27 responses hold 721 contiguous daily bars per pair (`XXBTZUSD`, `XETHZUSD`), 2024-12-07 to 2026-11-27, and include every day of the window (the 2026-11-27 bar is the incomplete current-day bar; the last closed bar is 2026-11-26). What the skipped days lose is a same-day view of recent bars, so 27 of 30 daily snapshots are available for the revision check (TH-4, a later slice) |
+| Store | Index 81 lines and journal 192 lines, all parse, no incomplete tail; opens read-only; 81 objects, each present with the indexed length and hash; provenance SR-05/SA-02 on all 81. Journal outcomes: 81 `attempt`, 81 `stored`, 30 `robots` (27 `robots_404_no_exclusion`, 3 `robots_unreachable`) |
+| Run times | 00:15:00–00:15:04 UTC on 19 days. Later on 11: 2026-10-29 10:16 (the first run, started by hand), 10-30 02:04 (maintenance sleep, see the provisional report), 11-15 00:21, 11-16 02:07, 11-17 00:28, 11-21 00:24, 11-22 01:57, 11-23 01:52, 11-24 00:19, 11-25 01:54, 11-26 01:59. The causes of the late runs after 2026-10-30 are not checked, except 2026-11-26 (a maintenance wake, seen in the power log on 2026-11-26; excerpt not saved): the power log now starts at 2026-11-27 10:00 UTC. A late run within the day loses no bar |
+
+The provisional report of 2026-11-04 (`677baad0…2588`, 7 days) is replaced by this one.
+
 ### Still to do
 
 - Run 3: done (above, TASK-P02-012).
-- The 30-day pull after its last day, 2026-11-27 ([TASK-P02-015](../../tasks/TASK-P02-015.md), moved from TASK-P02-012 after #38 merged), together with the archive/REST bar comparison over the window (a later slice).
+- The 30-day pull: done (above, TASK-P02-015).
+- The archive/REST bar comparison and the TH-4 revision counts over the window (a later slice; Kraken's quarterly archive is expected about 2027-01-01).

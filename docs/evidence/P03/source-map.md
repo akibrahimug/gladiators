@@ -4,7 +4,7 @@
 
 **Status: preparation, 2026-11-13; revised after review the same day.**
 - **What it is:** every statement in the accepted baseline that constrains the market-state and book-replay component (CMP-03) or the own-account ledger (CMP-04), and the open choices the two P03 contracts must settle.
-- **Scope limits:** it drafts neither contract and decides nothing. P03 stays Proposed, and cannot be accepted, until G02 passes and the event contract is accepted.
+- **Scope limits:** it drafts neither contract and decides nothing. P03 stays Proposed, and cannot be accepted, until G02 passes and the event contract is accepted. *Update 2026-12-04:* both happened (DEC-086, DEC-097).
 - **How it was made:** `gladiator-spec-reader` read master `3a76174` read-only; the coordinator wrote this page.
 
 **Citation roots.** These are paths, not links, because the release folder names contain spaces.
