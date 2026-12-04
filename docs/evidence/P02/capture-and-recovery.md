@@ -2,7 +2,7 @@
 
 [Task](../../tasks/TASK-P02-004.md) · [Event contract](event-contract.md) · [Capture validation plan](capture-validation-plan.md) · [Acceptance objectives](../P01/acceptance-objectives.md) · [P02 phase](../../phases/02-event-capture/README.md)
 
-**Status: proposed design, 2026-10-28, for the G02 reviewer (the user, DEC-034).** This file is the P02 deliverable "a capture integrity and recovery design covering gaps, reconnects, duplicates, persistence, retention, and auditability". It authorises no capture and contains no code.
+**Status: proposed design, 2026-10-28, for the G02 reviewer (the user, DEC-034). G02 passed on 2026-12-04 with this design among its evidence (DEC-097, [gate record](g02-gate-record.md)).** This file is the P02 deliverable "a capture integrity and recovery design covering gaps, reconnects, duplicates, persistence, retention, and auditability". It authorises no capture and contains no code.
 
 Thresholds in this file are of two kinds:
 - **approved P01 values**, cited by their ID;

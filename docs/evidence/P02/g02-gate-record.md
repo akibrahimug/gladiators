@@ -26,7 +26,7 @@
 
 ## Coordinator's readiness note
 
-Written before any decision. It checks each clause of the G02 exit gate and the milestone-register row against the evidence.
+Written before any decision, and kept as that snapshot: it describes the state before the 2026-12-04 answers. It checks each clause of the G02 exit gate and the milestone-register row against the evidence.
 
 | G02 clause | Evidence | Coordinator's reading |
 | --- | --- | --- |
@@ -82,12 +82,12 @@ Each request names the affected IDs and lists options, with the coordinator's re
 
 ## Reviewer answers, 2026-12-04
 
-The reviewer is the user (DEC-085). They answered the interactive questions on 2026-12-04 in four rounds, choosing the recommended option each time. The table gives each chosen option's **label** verbatim; the full question texts and the chosen options' descriptions are [below](#questions-as-asked-2026-12-04). The questions condensed the GR2 wording in the table above; the decision requests remain the full statement of each option.
+The reviewer is the user (DEC-085). They answered the interactive questions on 2026-12-04 in four rounds, choosing the recommended option each time; GR2-02 was then asked again with corrected facts (see the notes below). The table gives each chosen option's **label** verbatim; the full question texts and the chosen options' descriptions are [below](#questions-as-asked-2026-12-04). The questions condensed the GR2 wording in the table above; the decision requests remain the full statement of each option.
 
 | GR2 | Option chosen (verbatim) | Decision |
 | --- | --- | --- |
 | GR2-01 | "The user (Recommended)" | DEC-085 |
-| GR2-02 | "Confirm as written (Recommended)" | DEC-086 |
+| GR2-02 | "Confirm as written (Recommended)"; asked again with corrected facts: "Confirm all as written (Recommended)" | DEC-086 |
 | GR2-03 | "Keep all 15 held (Recommended)" | DEC-087 |
 | GR2-04 | "Accept as limitation (Recommended)" | DEC-088 |
 | GR2-05 | "Carry to P04 (Recommended)" | DEC-089 |
@@ -100,7 +100,10 @@ The reviewer is the user (DEC-085). They answered the interactive questions on 2
 | GR2-12 | "Accept hash-only (Recommended)" | DEC-096 |
 | GR2-13 | "Pass G02 with conditions (Recommended)" | DEC-097 |
 
-**Two notes on the wording asked.** GR2-03's question said "10x or more after a gap of 7+ days"; the contract rule (§3.2) is a gap of **more than** *G* = 7 days and a factor of **more than** *K* = 10×. GR2-10's question gave a failed name lookup during a sleep wake as the cause on all three days; the evidence confirms the wake only for 2026-11-26 ([TASK-P02-015](../../tasks/TASK-P02-015.md)). Neither changes the option chosen.
+**Notes on the wording asked.**
+- **GR2-02 was asked twice.** The first question said every Proposed item was "implemented and tested". The review of this record found two that are not: the derived `bar_end` field (C16; the incomplete current bar is dropped, but no `bar_end` is stored) and COT schedule matching (§3.1; context parsing is P04). The coordinator asked GR2-02 again the same day with the facts corrected, and the user again confirmed every item as written; both questions are quoted below. `bar_end` and COT schedule matching are confirmed as rules and are not yet implemented.
+- **GR2-03** said "10x or more after a gap of 7+ days"; the rule (§3.2, with TH-1 and TH-2, DEC-056) is a gap of **more than** *G* = 7 days and a factor of **more than** *K* = 10×.
+- **GR2-10**'s question gave a failed name lookup during a sleep wake as the cause on all three days; the evidence confirms the wake only for 2026-11-26 ([TASK-P02-015](../../tasks/TASK-P02-015.md)). In each case the option chosen was the same.
 
 ## Questions as asked, 2026-12-04
 
@@ -110,6 +113,7 @@ Verbatim text of each question, followed by the chosen option's label and descri
 | --- | --- | --- |
 | GR2-01 | "GR2-01: Who reviews the G02 gate (P02 Event capture)? You reviewed G00 and G01 (DEC-026, DEC-034)." | "The user (Recommended)" — "You review G02, as for G00 and G01." |
 | GR2-02 | "GR2-02: The event contract still marks some items Proposed: conflict resolutions C1 alias, C3, C4, C7–C10, C12, C13, C15–C17; the coordinator rules in §2 (rules 3–5), §3.1 (COT schedule matching) and §3.2 (alias table, covers F-5e); and the derived-record design in §1/§4.4 (MaintenanceWindow and the book-validity GapInterval rules (a)–(e)). None changes an approved P01 value; all are implemented and tested. Confirm them?" | "Confirm as written (Recommended)" — "All Proposed items become confirmed; they are already implemented and tested." |
+| GR2-02, asked again | "GR2-02 again, correcting my earlier question: I said all the event contract's Proposed items are "implemented and tested". Two are not. The derived bar_end field (C16) has no code (the incomplete current bar IS dropped), and COT schedule matching (§3.1) has no code; context parsing is P04. The other items are implemented and tested. None changes an approved P01 value. Do you still confirm all the Proposed items as written?" | "Confirm all as written (Recommended)" — "Confirm every item as a rule. bar_end and COT schedule matching are recorded as not yet implemented: bar_end for a later P02/P03 card, COT matching with context parsing at P04." |
 | GR2-03 | "GR2-03: Epoch breaks (a pair whose price jumps by 10x or more after a gap of 7+ days, TH-1/TH-2). DEC-056 says each needs per-case confirmation. 15 are held as 'proposed' with no effect: LUNAUSDT 2022-05-31 (Binance) and 14 in the Kraken full archive (e.g. ETHJPY, XLMUSD, SSVUSD). What should happen to them?" | "Keep all 15 held (Recommended)" — "Confirm each case only when its pair first enters an evaluation universe; W-1 has no fixed list yet." |
 | GR2-04 | "GR2-04: Kraken publishes no delisting dates (C11, F-4j). Today the last bar is a lower bound on the delisting date, the pair is 'status_unknown' after it, and the daily AssetPairs snapshot dates future delistings to within a day. How should G02 treat this?" | "Accept as limitation (Recommended)" — "Record it as a limitation with the current rule; no further work before G02." |
 | GR2-05 | "GR2-05: Three context-timing items carried from G01 are still Open: CPI release timing (DEC-050, DEC-051), historical FOMC meeting and minutes dates, and historical COT release dates. They concern context data (SA-04 to SA-06), whose meaning is specified at P04 (CMP-05, DEC-055). How should G02 treat them?" | "Carry to P04 (Recommended)" — "Recorded limitations; until resolved these sources are used forward-only or not at all; CPI material only from your own browsing (DEC-051)." |

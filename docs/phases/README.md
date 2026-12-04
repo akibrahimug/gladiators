@@ -1,6 +1,6 @@
 # Phase documentation
 
-**Status: PROPOSED. P00 is complete and G00 passed on 2026-10-24. G01 passed on 2026-10-27, and P01's sample steps 0, 1 and 3 ran the same day. P02 has been in progress since 2026-10-28; P03 preparation drafts began on 2026-11-13; P04–P07 are not started.**
+**Status: PROPOSED. P00 is complete and G00 passed on 2026-10-24. G01 passed on 2026-10-27, and P01's sample steps 0, 1 and 3 ran the same day. G02 passed on 2026-12-04 with recorded conditions (DEC-097); the F-4h archive comparison is open (DEC-093). P03 preparation drafts began on 2026-11-13; P04–P07 are not started.**
 
 These folders make the documentation navigable. Their presence does not establish that a phase, component, experiment, or gate has been completed. The original architecture was recovered and reconciled, and G00 passed on 2026-10-24 ([gate record](../evidence/P00/g00-gate-record.md)).
 

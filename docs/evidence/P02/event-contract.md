@@ -10,7 +10,7 @@
 
 **Decided by the user on 2026-10-28:** DEC-052 (time model), DEC-053 (revision timing), DEC-054 (replay order) and DEC-055 (context scope). They are quoted [below](#decisions-asked-2026-10-28).
 
-**Proposed, then confirmed:** everything else marked **Proposed** was the coordinator's resolution of a source conflict. [§0](#0-source-conflicts) lists each conflict. The G02 reviewer confirmed them as written on 2026-12-04 (DEC-086), together with the derived-record design in §1 and §4.4. The inline "Proposed" markers are kept as the record of what was proposed. Epoch breaks stay held for per-case review (DEC-087), and C11 is an accepted limitation (DEC-088).
+**Proposed, then confirmed:** everything else marked **Proposed** was the coordinator's resolution of a source conflict. [§0](#0-source-conflicts) lists each conflict. The G02 reviewer confirmed them as written on 2026-12-04 (DEC-086), together with the derived-record design in §1 and §4.4. The inline "Proposed" markers are kept as the record of what was proposed. Epoch breaks stay held for per-case review (DEC-087), and C11 is an accepted limitation (DEC-088). Two confirmed rules are not yet implemented: the derived `bar_end` (§3.1, C16) and COT schedule matching (§3.1).
 
 **Citation form.** Short quotes are from the preserved releases. "v10 10:9" means v10 `10-DATA.md` line 9. The reinstated sections are:
 - L-008 (v4 `08-TRANSPORTERS.md:30`);
@@ -79,7 +79,7 @@ Every retrieved object is preserved before any parsing. Sources:
 | `container_raw_id`, `member_path` | For a file extracted from a ZIP | Proposed |
 | `supersedes_raw_id` | The earlier version at the same `request`, if the bytes differ | DEC-048 |
 
-**Rules (Proposed; they resolve C7).**
+**Rules (Proposed; they resolve C7; confirmed DEC-086).**
 1. **Append-only.** A raw object is never overwritten or deleted while any record refers to it. A changed object at the same `request` is stored as a new `RawObject`, with `supersedes_raw_id` set.
 2. **Layout.** The layout is "`data/raw/{provider}/{ingest_date}/`" (v10 10:6), keyed by `raw_id`. Two versions never share a path.
 3. **Checksum mismatch.** The object is quarantined, and nothing is parsed from it. How many retries are allowed, and when to declare the source `SOURCE_UNAVAILABLE`, are thresholds for P02 task 5.
@@ -136,14 +136,14 @@ A file whose digit count contradicts its era is quarantined as a schema mismatch
 | CPI | **Open:** a P02 dependency (DEC-050, DEC-051) | — | — |
 | GDELT, FRED/ALFRED, Coin Metrics | GDELT and FRED as W-7 and DEC-042; Coin Metrics uses `retrieved_at` (DEC-041) | various | W-7 |
 
-**Bar end (Proposed; C16).**
+**Bar end (Proposed; C16; confirmed DEC-086, not yet implemented).**
 - `bar_start` is stored as given.
 - `bar_end` = `bar_start` + one interval, exclusive.
 - Binance `close_time`, the bar's last tick, is kept as `native_close_time` and never used as `bar_end`.
 
 ### 3.2 Instrument identity
 
-*Proposed; it resolves C10 and F-5e.*
+*Proposed; it resolves C10 and F-5e; confirmed DEC-086 (epoch breaks held, DEC-087).*
 - **`native_symbol`** is the venue's name for the instrument, as used in the request: `LUNAUSDT`, or `XBTUSD` for Kraken.
 - **Kraken REST** returns its own key (`XXBTZUSD` for the `XBTUSD` request). It is kept as `native_response_key`. An alias table built from `AssetPairs` (`altname` ↔ key ↔ `wsname`), retrieved with each REST pull, joins REST and archive records on `native_symbol`. DEC-084 (2026-11-16) confirms this table and makes it the join for live records too. Their `native_symbol` is the WebSocket v2 name (`BTC/USD`), which is not an `AssetPairs` `wsname` (`XBT/USD`); how that name is matched to the table is set when a task first joins live with REST or archive data.
 - **`instrument_id`** is `{venue}:{native_symbol}:{epoch}`, with the epoch starting at 1.
@@ -155,7 +155,7 @@ A file whose digit count contradicts its era is quarantined as a schema mismatch
 
 ### 3.3 Crosswalk from source fields
 
-*Proposed; it resolves C17 and completes the field map.*
+*Proposed; it resolves C17 and completes the field map; confirmed DEC-086.*
 
 | Source field | Origin | Contract field or disposition |
 | --- | --- | --- |
@@ -254,7 +254,7 @@ Live capture is authorised: DEC-057 (W-J), DEC-062 (the capture code) and DEC-06
 
 ### 4.5 Derived records
 
-*Proposed; resolves C9.*
+*Proposed; resolves C9; confirmed DEC-086.*
 
 | Record | Fields | Notes |
 | --- | --- | --- |
@@ -263,7 +263,7 @@ Live capture is authorised: DEC-057 (W-J), DEC-062 (the capture code) and DEC-06
 
 ## 5. Integrity scenarios and dispositions
 
-**Dispositions (Proposed; resolves C8).**
+**Dispositions (Proposed; resolves C8; confirmed DEC-086).**
 - **Quarantine.** The record or file is kept with `quality_state = quarantined` and a reason. It is never used for features, and it can be replayed for audit. This is v4's dead-letter rule ("Dead-letter invalid events; never silently discard", L-008, v4 08:30). Q-1's "reject" is the same disposition ("Rejected records go to quarantine", Q-1).
 - **Gap.** A `GapInterval` (§4.5). No entry opens during a `status_unknown` interval (DEC-040).
 - **Valid.** The record is usable from its `available_at`.
@@ -338,9 +338,9 @@ Live capture is authorised: DEC-057 (W-J), DEC-062 (the capture code) and DEC-06
 | F-4g (delisted pairs) | Included; the end of each series follows S-11 |
 | F-4h (archive vs REST) | The comparison rule is in §4.1. Availability at bar close stays **Unresolved**, so REST bars use `live_receive` (see §8) |
 | F-4i (bar-start stamps) | §3.1, §4.1 |
-| F-4j (delisting dates) | **Open.** The last bar gives only a lower bound (corrected 2026-10-29). Proposed: a forward `AssetPairs` snapshot with each retrieval, to date future delistings (capture validation plan) |
+| F-4j (delisting dates) | **Open.** The last bar gives only a lower bound (corrected 2026-10-29). Proposed: a forward `AssetPairs` snapshot with each retrieval, to date future delistings (capture validation plan); accepted limitation (DEC-088) |
 | F-5c (Binance delisted symbols) | Included |
-| F-5e (symbol reuse) | §3.2 (Proposed) |
+| F-5e (symbol reuse) | §3.2 (Proposed; confirmed DEC-086) |
 | CPI release timing, current and historical | **Open** (DEC-050, DEC-051); carried to P04 as a recorded limitation (DEC-089) |
 | Historical FOMC meeting and minutes dates | **Open:** P02 dependency (sample results, step 3); carried to P04 as a recorded limitation (DEC-089) |
 | Historical COT release dates | **Open:** P02 dependency (sample results, step 3). Holiday delays matter (§3.1). Carried to P04 as a recorded limitation (DEC-089) |
