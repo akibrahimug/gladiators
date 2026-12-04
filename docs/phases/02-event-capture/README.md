@@ -74,6 +74,8 @@ On 2026-11-12 run 3 ended after 168 h without a sleep or restart. Its analysis g
 
 On 2026-12-04 the 30-day pull was analysed after its last day. All 30 days ran. 81 of 90 calls were stored, each on its first attempt, with no API error. On 2026-11-23, -25 and -26 all three calls were skipped because name lookup failed. No daily bar is lost, but 3 days' revision checks are ([TASK-P02-015](../../tasks/TASK-P02-015.md); [live analysis](../../evidence/P02/live-analysis.md#30-day-rest-pull-dec-068-final-2026-12-04)).
 
-**Exact next step:** after TASK-P02-015's review, the three runs and the pull go to the user for the G02 review. The archive/REST bar comparison waits for Kraken's quarterly archive (expected about 2027-01-01).
+On 2026-12-04 [TASK-P02-017](../../tasks/TASK-P02-017.md) drafted the [G02 gate record](../../evidence/P02/g02-gate-record.md), with a readiness note and decision requests GR2-01 to GR2-08.
+
+**Exact next step:** the user answers GR2-01 to GR2-08 for the G02 review. The archive/REST bar comparison waits for Kraken's quarterly archive (expected about 2027-01-01).
 
 **Implementation boundary:** capture code for held files exists (`src/gladiator_capture/`, DEC-058). Network transports, live capture and the DEC-057 retrievals are later tasks. Trading is out of scope.
