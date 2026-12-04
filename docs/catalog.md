@@ -44,6 +44,7 @@ Original source files are preserved unchanged. Archive code is historical materi
 | [docs/evidence/P02/capture-validation-results.md](<evidence/P02/capture-validation-results.md>) |
 | [docs/evidence/P02/capture-validation-plan.md](<evidence/P02/capture-validation-plan.md>) |
 | [docs/evidence/P02/event-contract.md](<evidence/P02/event-contract.md>) |
+| [docs/evidence/P02/g02-gate-record.md](<evidence/P02/g02-gate-record.md>) |
 | [docs/evidence/P02/live-analysis.md](<evidence/P02/live-analysis.md>) |
 | [docs/evidence/P02/live-run-interruption.md](<evidence/P02/live-run-interruption.md>) |
 | [docs/evidence/P02/network-capture.md](<evidence/P02/network-capture.md>) |
@@ -535,6 +536,7 @@ Original source files are preserved unchanged. Archive code is historical materi
 | [docs/tasks/TASK-P02-014.md](<tasks/TASK-P02-014.md>) |
 | [docs/tasks/TASK-P02-015.md](<tasks/TASK-P02-015.md>) |
 | [docs/tasks/TASK-P02-016.md](<tasks/TASK-P02-016.md>) |
+| [docs/tasks/TASK-P02-017.md](<tasks/TASK-P02-017.md>) |
 | [docs/tasks/TASK-P03-005.md](<tasks/TASK-P03-005.md>) |
 | [docs/tasks/TASK-P03-006.md](<tasks/TASK-P03-006.md>) |
 | [docs/tasks/TASK-P03-007.md](<tasks/TASK-P03-007.md>) |
