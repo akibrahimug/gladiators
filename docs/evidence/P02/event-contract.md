@@ -10,7 +10,7 @@
 
 **Decided by the user on 2026-10-28:** DEC-052 (time model), DEC-053 (revision timing), DEC-054 (replay order) and DEC-055 (context scope). They are quoted [below](#decisions-asked-2026-10-28).
 
-**Proposed, then confirmed:** everything else marked **Proposed** was the coordinator's resolution of a source conflict. [§0](#0-source-conflicts) lists each conflict. The G02 reviewer confirmed them as written on 2026-12-04 (DEC-086), together with the derived-record design in §1 and §4.4. The inline "Proposed" markers are kept as the record of what was proposed. Epoch breaks stay held for per-case review (DEC-087), and C11 is an accepted limitation (DEC-088). Two confirmed rules are not yet implemented: the derived `bar_end` (§3.1, C16) and COT schedule matching (§3.1).
+**Proposed, then confirmed:** everything else marked **Proposed** was the coordinator's resolution of a source conflict. [§0](#0-source-conflicts) lists each conflict. The G02 reviewer confirmed them as written on 2026-12-04 (DEC-086), together with the derived-record design in §1 and §4.4. The inline "Proposed" markers are kept as the record of what was proposed. Epoch breaks stay held for per-case review (DEC-087), and C11 is an accepted limitation (DEC-088). Five confirmed rules are not yet implemented: the derived `bar_end` (C16), COT schedule matching (§3.1), the §3.2 `AssetPairs` alias table, §2 rule 4's part-by-part check of Kraken's full-history parts (done by hand in P01), and the context-side fields of the C17 crosswalk (§3.3).
 
 **Citation form.** Short quotes are from the preserved releases. "v10 10:9" means v10 `10-DATA.md` line 9. The reinstated sections are:
 - L-008 (v4 `08-TRANSPORTERS.md:30`);
@@ -79,7 +79,7 @@ Every retrieved object is preserved before any parsing. Sources:
 | `container_raw_id`, `member_path` | For a file extracted from a ZIP | Proposed |
 | `supersedes_raw_id` | The earlier version at the same `request`, if the bytes differ | DEC-048 |
 
-**Rules (Proposed; they resolve C7; confirmed DEC-086).**
+**Rules (Proposed; they resolve C7; confirmed DEC-086; rule 4's part-by-part check not yet implemented).**
 1. **Append-only.** A raw object is never overwritten or deleted while any record refers to it. A changed object at the same `request` is stored as a new `RawObject`, with `supersedes_raw_id` set.
 2. **Layout.** The layout is "`data/raw/{provider}/{ingest_date}/`" (v10 10:6), keyed by `raw_id`. Two versions never share a path.
 3. **Checksum mismatch.** The object is quarantined, and nothing is parsed from it. How many retries are allowed, and when to declare the source `SOURCE_UNAVAILABLE`, are thresholds for P02 task 5.
@@ -143,7 +143,7 @@ A file whose digit count contradicts its era is quarantined as a schema mismatch
 
 ### 3.2 Instrument identity
 
-*Proposed; it resolves C10 and F-5e; confirmed DEC-086 (epoch breaks held, DEC-087).*
+*Proposed; it resolves C10 and F-5e; confirmed DEC-086 (epoch breaks held, DEC-087; the alias table not yet implemented, DEC-084).*
 - **`native_symbol`** is the venue's name for the instrument, as used in the request: `LUNAUSDT`, or `XBTUSD` for Kraken.
 - **Kraken REST** returns its own key (`XXBTZUSD` for the `XBTUSD` request). It is kept as `native_response_key`. An alias table built from `AssetPairs` (`altname` ↔ key ↔ `wsname`), retrieved with each REST pull, joins REST and archive records on `native_symbol`. DEC-084 (2026-11-16) confirms this table and makes it the join for live records too. Their `native_symbol` is the WebSocket v2 name (`BTC/USD`), which is not an `AssetPairs` `wsname` (`XBT/USD`); how that name is matched to the table is set when a task first joins live with REST or archive data.
 - **`instrument_id`** is `{venue}:{native_symbol}:{epoch}`, with the epoch starting at 1.
@@ -155,7 +155,7 @@ A file whose digit count contradicts its era is quarantined as a schema mismatch
 
 ### 3.3 Crosswalk from source fields
 
-*Proposed; it resolves C17 and completes the field map; confirmed DEC-086.*
+*Proposed; it resolves C17 and completes the field map; confirmed DEC-086 (context-side fields not yet implemented; P04).*
 
 | Source field | Origin | Contract field or disposition |
 | --- | --- | --- |
